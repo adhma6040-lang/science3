@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبارات الزتونة في العلوم 3ع — مستر أدهم محمد البولاقي</title>
+<style>
+  :root {
+    --egg-950: #24062d;
+    --egg-900: #3b0d47;
+    --egg-800: #4f1460;
+    --egg-700: #641c78;
+    --egg-600: #7b2d96;
+    --egg-200: #e5d2ec;
+    --egg-100: #f3e8f6;
+    --egg-50: #faf6fc;
+    --gold: #d4a359;
+    --gold-light: #fff3d6;
+    --ok: #15803d;
+    --ok-bg: #ecfdf5;
+    --bad: #b91c1c;
+    --bad-bg: #fef2f2;
+    --wa: #16a34a;
+    --text: #1f1626;
+    --muted: #645370;
+    --shadow: 0 10px 28px rgba(59, 13, 71, 0.12);
+    --radius: 16px;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Cairo", "Tajawal", "Noto Kufi Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+    background: linear-gradient(160deg, #faf6fc 0%, #f1e4f6 50%, #faf5fb 100%);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* Header */
+  .topbar {
+    background: linear-gradient(125deg, var(--egg-950) 0%, var(--egg-900) 50%, var(--egg-700) 100%);
+    color: #fff;
+    padding: 18px 16px;
+    border-bottom: 4px solid var(--gold);
+    box-shadow: 0 8px 24px rgba(36, 6, 45, 0.25);
+  }
+  .topbar-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: clamp(1.35rem, 3vw, 1.9rem);
+    font-weight: 900;
+    letter-spacing: -0.2px;
+  }
+  .brand .sub {
+    margin-top: 2px;
+    font-size: 0.92rem;
+    color: var(--gold-light);
+    font-weight: 700;
+  }
+  .teacher-badge {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1.5px solid var(--gold);
+    border-radius: 12px;
+    padding: 8px 14px;
+    text-align: center;
+  }
+  .teacher-badge .tname { font-weight: 900; font-size: 0.98rem; color: #fff; }
+  .teacher-badge .tphone {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--gold-light);
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  .container {
+    max-width: 980px;
+    margin: 20px auto 40px;
+    padding: 0 14px;
+  }
+
+  /* Cards */
+  .card {
+    background: #fff;
+    border: 1.5px solid var(--egg-200);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+
+  /* Setup Row */
+  .setup-row {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 14px;
+    align-items: end;
+  }
+  @media (max-width: 680px) { .setup-row { grid-template-columns: 1fr; } }
+  label.fld-lbl {
+    display: block;
+    font-weight: 800;
+    color: var(--egg-900);
+    font-size: 0.92rem;
+    margin-bottom: 6px;
+  }
+  input.text-in {
+    width: 100%;
+    padding: 11px 14px;
+    border: 2px solid var(--egg-200);
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    background: var(--egg-50);
+    transition: border-color .2s;
+  }
+  input.text-in:focus { outline: none; border-color: var(--egg-600); background: #fff; }
+
+  .mode-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .mode-btn {
+    border: 2px solid var(--egg-200);
+    background: var(--egg-50);
+    color: var(--egg-900);
+    border-radius: 11px;
+    padding: 10px 10px;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all .18s;
+  }
+  .mode-btn.active {
+    background: var(--egg-800);
+    border-color: var(--egg-900);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(79, 20, 96, 0.28);
+  }
+
+  /* Exam Grid */
+  .sec-title {
+    margin: 6px 0 12px;
+    font-size: 1.08rem;
+    font-weight: 900;
+    color: var(--egg-900);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sec-title .bar {
+    width: 6px;
+    height: 22px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, var(--gold), var(--egg-700));
+    display: inline-block;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .grid-5 {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 760px) { .grid-5 { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .grid-4 { grid-template-columns: 1fr; } }
+
+  .exam-tile {
+    background: linear-gradient(145deg, #fff 0%, var(--egg-50) 100%);
+    border: 2px solid var(--egg-200);
+    border-right: 6px solid var(--egg-700);
+    border-radius: 14px;
+    padding: 14px 14px;
+    cursor: pointer;
+    text-align: right;
+    font-family: inherit;
+    transition: transform .15s, border-color .15s, box-shadow .15s;
+  }
+  .exam-tile:hover {
+    transform: translateY(-2px);
+    border-color: var(--egg-600);
+    box-shadow: 0 8px 20px rgba(79, 20, 96, 0.14);
+  }
+  .exam-tile .et-title { font-size: 1rem; font-weight: 900; color: var(--egg-900); }
+  .exam-tile .et-sub { font-size: 0.82rem; font-weight: 700; color: var(--muted); margin-top: 3px; }
+  .exam-tile .et-meta {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--egg-800);
+    background: var(--egg-100);
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .model-tile {
+    background: linear-gradient(155deg, var(--egg-900) 0%, var(--egg-700) 100%);
+    color: #fff;
+    border: 2px solid var(--gold);
+    border-radius: 13px;
+    padding: 14px 10px;
+    text-align: center;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .model-tile:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(59, 13, 71, 0.28);
+  }
+  .model-tile .mt-num { font-size: 1.05rem; font-weight: 900; color: #fff; }
+  .model-tile .mt-sub { font-size: 0.76rem; font-weight: 700; color: var(--gold-light); margin-top: 3px; }
+
+  /* Quiz HUD */
+  .quiz-hud {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .hud-pill {
+    background: var(--egg-100);
+    color: var(--egg-900);
+    font-weight: 900;
+    font-size: 0.88rem;
+    padding: 6px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--egg-200);
+  }
+  .timer-pill {
+    background: var(--egg-900);
+    color: var(--gold-light);
+    font-weight: 900;
+    font-size: 0.9rem;
+    padding: 6px 14px;
+    border-radius: 999px;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  .progress-track {
+    width: 100%;
+    height: 10px;
+    background: var(--egg-100);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--egg-600));
+    width: 0%;
+    transition: width .25s ease;
+  }
+
+  .q-card {
+    background: var(--egg-50);
+    border: 1.5px solid var(--egg-200);
+    border-right: 5px solid var(--egg-700);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .q-unit-tag {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: #fff;
+    background: var(--egg-700);
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .q-text {
+    font-size: 1.06rem;
+    font-weight: 900;
+    color: var(--egg-950);
+    margin: 0 0 12px;
+  }
+  .opts { display: grid; gap: 9px; }
+  .opt-btn {
+    width: 100%;
+    text-align: right;
+    font-family: inherit;
+    font-size: 0.96rem;
+    font-weight: 700;
+    padding: 11px 14px;
+    border-radius: 11px;
+    border: 2px solid var(--egg-200);
+    background: #fff;
+    color: var(--text);
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--egg-600); background: var(--egg-100); }
+  .opt-btn.selected {
+    border-color: var(--egg-800);
+    background: var(--egg-100);
+    color: var(--egg-950);
+    font-weight: 900;
+  }
+  .opt-btn.correct {
+    border-color: var(--ok);
+    background: var(--ok-bg);
+    color: #14532d;
+    font-weight: 900;
+  }
+  .opt-btn.wrong {
+    border-color: var(--bad);
+    background: var(--bad-bg);
+    color: #7f1d1d;
+    font-weight: 900;
+  }
+  .opt-btn:disabled { cursor: default; }
+  .explain-box {
+    margin-top: 10px;
+    background: #fff;
+    border: 1.5px solid var(--gold);
+    border-radius: 10px;
+    padding: 10px 13px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--egg-950);
+  }
+  .explain-box b { color: var(--egg-700); }
+
+  /* Buttons */
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: space-between;
+    margin-top: 14px;
+  }
+  .btn {
+    border: none;
+    border-radius: 11px;
+    padding: 11px 18px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 900;
+    cursor: pointer;
+    transition: transform .12s, opacity .15s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+  .btn-primary { background: linear-gradient(135deg, var(--egg-800), var(--egg-600)); color: #fff; }
+  .btn-secondary { background: var(--egg-100); color: var(--egg-900); border: 1.5px solid var(--egg-200); }
+  .btn-gold { background: linear-gradient(135deg, #c28e3d, #dfb166); color: var(--egg-950); }
+  .btn-wa { background: linear-gradient(135deg, #15803d, #22c55e); color: #fff; font-size: 1rem; padding: 13px 22px; }
+
+  /* Results */
+  .result-hero {
+    background: linear-gradient(135deg, var(--egg-950) 0%, var(--egg-800) 60%, var(--egg-700) 100%);
+    color: #fff;
+    border: 2.5px solid var(--gold);
+    border-radius: 16px;
+    padding: 22px 16px;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .result-score {
+    font-size: clamp(2.1rem, 6vw, 3rem);
+    font-weight: 900;
+    color: var(--gold-light);
+    margin: 6px 0;
+  }
+  .result-grade {
+    display: inline-block;
+    background: rgba(212, 163, 89, 0.25);
+    border: 1.5px solid var(--gold);
+    border-radius: 999px;
+    padding: 4px 16px;
+    font-weight: 900;
+    font-size: 1rem;
+  }
+  .unit-bars { display: grid; gap: 10px; margin: 14px 0; }
+  .ubar-row { display: grid; grid-template-columns: 160px 1fr 68px; gap: 10px; align-items: center; font-weight: 800; font-size: 0.88rem; }
+  @media (max-width: 560px) { .ubar-row { grid-template-columns: 1fr 60px; } .ubar-row .ulbl { grid-column: 1 / -1; } }
+  .ubar-track { height: 12px; background: var(--egg-100); border-radius: 999px; overflow: hidden; }
+  .ubar-fill { height: 100%; background: linear-gradient(90deg, var(--egg-700), var(--gold)); border-radius: 999px; }
+
+  .review-item {
+    border: 1.5px solid var(--egg-200);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    background: #fff;
+  }
+  .review-item.ok { border-right: 5px solid var(--ok); background: #f8fdf9; }
+  .review-item.bad { border-right: 5px solid var(--bad); background: #fff9f9; }
+  .eq { direction: ltr; unicode-bidi: isolate; font-family: "DejaVu Sans", Arial, sans-serif; font-weight: 800; color: var(--egg-800); }
+  .hidden { display: none !important; }
+  .footer-note { text-align: center; font-size: 0.82rem; font-weight: 700; color: var(--muted); margin-top: 14px; }
+
+  @media print {
+    .no-print { display: none !important; }
+    body { background: #fff; }
+    .card { box-shadow: none; border-color: #ccc; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <h1>اختبارات الزتونة في العلوم</h1>
+      <div class="sub">الصف الثالث الإعدادي • الترم الأول (منهج حديث)</div>
+    </div>
+    <div class="teacher-badge">
+      <div class="tname">مع مستر أدهم محمد البولاقي</div>
+      <div class="tphone">📞 01281159192</div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- HOME VIEW -->
+  <section id="view-home">
+    <div class="card">
+      <div class="setup-row">
+        <div>
+          <label class="fld-lbl" for="studentName">اسم الطالب / الطالبة (يظهر في النتيجة ورسالة واتساب)</label>
+          <input id="studentName" class="text-in" type="text" placeholder="اكتب اسمك الثلاثي هنا...">
+        </div>
+        <div>
+          <label class="fld-lbl">نظام الاختبار</label>
+          <div class="mode-switch">
+            <button type="button" id="modeExam" class="mode-btn active" onclick="setMode('exam')">📝 وضع الاختبار (موقّت)</button>
+            <button type="button" id="modeStudy" class="mode-btn" onclick="setMode('study')">📖 وضع المذاكرة (تصحيح فوري)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec-title"><span class="bar"></span>اختبارات الوحدات الأربع (اختبار كامل على كل وحدة)</div>
+      <div class="grid-4">
+        <button type="button" class="exam-tile" onclick="startQuiz('u1')">
+          <div class="et-title">الوحدة الأولى</div>
+          <div class="et-sub">التفاعلات الكيميائية • الاحتراق والتلوث • التدخين</div>
+          <span class="et-meta">15 سؤالاً • تصحيح تلقائي</span>
+        </button>
+        <button type="button" class="exam-tile" onclick="startQuiz('u2')">
+          <div class="et-title">الوحدة الثانية</div>
+          <div class="et-sub">التيار والجهد والمقاومة • قانون أوم • المغناطيسية</div>
+          <span class="et-meta">15 سؤالاً • تصحيح تلقائي</span>
+        </button>
+        <button type="button" class="exam-tile" onclick="startQuiz('u3')">
+          <div class="et-title">الوحدة الثالثة</div>
+          <div class="et-sub">الوراثة وقانونا مندل • الانتخاب الطبيعي والصناعي</div>
+          <span class="et-meta">15 سؤالاً • تصحيح تلقائي</span>
+        </button>
+        <button type="button" class="exam-tile" onclick="startQuiz('u4')">
+          <div class="et-title">الوحدة الرابعة</div>
+          <div class="et-sub">السجل الحفري • الأزمنة الجيولوجية • عمر الصخور</div>
+          <span class="et-meta">15 سؤالاً • تصحيح تلقائي</span>
+        </button>
+      </div>
+
+      <div class="sec-title"><span class="bar"></span>النماذج الشاملة الخمسة على المنهج بالكامل</div>
+      <div class="grid-5">
+        <button type="button" class="model-tile" onclick="startQuiz('m1')"><div class="mt-num">نموذج شامل 1</div><div class="mt-sub">20 سؤالاً متوازنًا</div></button>
+        <button type="button" class="model-tile" onclick="startQuiz('m2')"><div class="mt-num">نموذج شامل 2</div><div class="mt-sub">20 سؤالاً متوازنًا</div></button>
+        <button type="button" class="model-tile" onclick="startQuiz('m3')"><div class="mt-num">نموذج شامل 3</div><div class="mt-sub">20 سؤالاً متوازنًا</div></button>
+        <button type="button" class="model-tile" onclick="startQuiz('m4')"><div class="mt-num">نموذج شامل 4</div><div class="mt-sub">20 سؤالاً متوازنًا</div></button>
+        <button type="button" class="model-tile" onclick="startQuiz('m5')"><div class="mt-num">نموذج شامل 5</div><div class="mt-sub">20 سؤالاً متوازنًا</div></button>
+      </div>
+    </div>
+
+    <div class="footer-note">✦ احرص على صلاتك — برّ والديك — حسّن أخلاقك — مع تمنياتي بالتفوق والدرجة النهائية: مستر أدهم محمد البولاقي ✦</div>
+  </section>
+
+  <!-- QUIZ VIEW -->
+  <section id="view-quiz" class="hidden">
+    <div class="card">
+      <div class="quiz-hud">
+        <span id="hudTitle" class="hud-pill"></span>
+        <span id="hudProgress" class="hud-pill"></span>
+        <span id="hudTimer" class="timer-pill">00:00</span>
+      </div>
+      <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+
+      <div class="q-card">
+        <div id="qUnitTag" class="q-unit-tag"></div>
+        <h2 id="qText" class="q-text"></h2>
+        <div id="qOpts" class="opts"></div>
+        <div id="qExplain" class="explain-box hidden"></div>
+      </div>
+
+      <div class="btn-row no-print">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary" onclick="goHome()">🏠 القائمة الرئيسية</button>
+          <button type="button" id="btnPrev" class="btn btn-secondary" onclick="moveQ(-1)">← السابق</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="btnNext" class="btn btn-primary" onclick="moveQ(1)">التالي →</button>
+          <button type="button" id="btnFinish" class="btn btn-gold" onclick="finishQuiz()">✅ إنهاء وإظهار النتيجة</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT VIEW -->
+  <section id="view-result" class="hidden">
+    <div class="result-hero">
+      <div id="resExamName" style="font-weight:800;opacity:.92;font-size:1rem;"></div>
+      <div id="resStudent" style="font-weight:900;font-size:1.15rem;margin-top:4px;"></div>
+      <div id="resScore" class="result-score"></div>
+      <div id="resGrade" class="result-grade"></div>
+      <div id="resTime" style="margin-top:8px;font-size:0.88rem;color:var(--gold-light);font-weight:700;"></div>
+    </div>
+
+    <div class="card">
+      <div class="btn-row no-print" style="margin-top:0;margin-bottom:14px;justify-content:center;">
+        <a id="btnSendWA" class="btn btn-wa" href="#" target="_blank" rel="noopener">📲 إرسال النتيجة واتساب لمستر أدهم</a>
+        <button type="button" class="btn btn-secondary" onclick="window.print()">🖨️ طباعة / حفظ النتيجة</button>
+        <button type="button" class="btn btn-primary" onclick="goHome()">🔄 اختبار آخر</button>
+      </div>
+
+      <div class="sec-title"><span class="bar"></span>تحليل الأداء حسب الوحدات</div>
+      <div id="unitBars" class="unit-bars"></div>
+    </div>
+
+    <div class="card">
+      <div class="sec-title"><span class="bar"></span>مراجعة الإجابات والتفسير النموذجي</div>
+      <div id="reviewList"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const PHONE_INTL = "201281159192";
+
+const UNIT_NAMES = {
+  u1: "الوحدة الأولى: التفاعلات والاحتراق والتدخين",
+  u2: "الوحدة الثانية: الكهرباء والمغناطيسية",
+  u3: "الوحدة الثالثة: الوراثة والانتخاب",
+  u4: "الوحدة الرابعة: السجل الحفري والأزمنة"
+};
+
+// 60 Verified Questions (15 per unit) from الصف الثالث الإعدادي الترم الأول
+const BANK = [
+  // ===== UNIT 1 (15) =====
+  { u:"u1", q:"عملية كسر الروابط في جزيئات المتفاعلات وتكوين روابط جديدة بين جزيئات النواتج تُسمى:", o:["التفاعل الكيميائي","الاحتراق","الترسيب","التعادل"], a:0, e:"التعريف الأساسي للتفاعل الكيميائي." },
+  { u:"u1", q:"عند احتراق شريط الماغنسيوم في الهواء الجوي يتكوّن مسحوق أبيض هو:", o:["أكسيد الماغنسيوم MgO","كربونات الماغنسيوم","هيدروكسيد الماغنسيوم","كلوريد الماغنسيوم"], a:0, e:"2Mg(s) + O₂(g) → 2MgO(s)." },
+  { u:"u1", q:"أي الفلزات التالية لا يتفاعل مع حمض الهيدروكلوريك المخفف (HCl)؟", o:["الخارصين","الحديد","النحاس","الماغنسيوم"], a:2, e:"لأن النحاس يلي الهيدروجين في متسلسلة النشاط الكيميائي فلا يحل محله." },
+  { u:"u1", q:"عند تسخين أكسيد الزئبق الأحمر يتصاعد غاز:", o:["الهيدروجين","الأكسجين","ثاني أكسيد الكربون","النيتروجين"], a:1, e:"2HgO(s) → 2Hg(l) + O₂(g)." },
+  { u:"u1", q:"تفاعل نترات الفضة مع كلوريد الصوديوم يكوّن راسبًا أبيض من:", o:["نترات الصوديوم","كلوريد الفضة AgCl","أكسيد الفضة","كبريتيد الفضة"], a:1, e:"AgNO₃ + NaCl → NaNO₃ + AgCl↓." },
+  { u:"u1", q:"حسب المفهوم الحديث، عملية فقد إلكترون أو أكثر أثناء التفاعل الكيميائي هي:", o:["الاختزال","الأكسدة","التعادل","الانحلال"], a:1, e:"الأكسدة فقد إلكترونات (ويحدث ذلك للعامل المختزل مثل الخارصين Zn)." },
+  { u:"u1", q:"في التفاعل Zn + CuSO₄ → ZnSO₄ + Cu، العامل المؤكسد هو:", o:["Zn","Cu²⁺ (أيون النحاس)","SO₄²⁻","الماء"], a:1, e:"لأن أيونات النحاس تكتسب إلكترونات فتُختزل وتُسمى عاملًا مؤكسدًا." },
+  { u:"u1", q:"المادة التي تُضاف للماء العسر للتخلص من أيونات الكالسيوم والماغنسيوم هي:", o:["كلوريد الصوديوم","كربونات الصوديوم","هيدروكسيد الصوديوم","نترات الفضة"], a:1, e:"ترتبط كاتيونات الكالسيوم والماغنسيوم بأنيونات الكربونات مكونة رواسب يسهل التخلص منها." },
+  { u:"u1", q:"الغاز الذي يعكر ماء الجير الرائق عند إمراره فيه هو:", o:["O₂","H₂","CO₂","N₂"], a:2, e:"يتصاعد CO₂ من تفاعل كربونات الصوديوم مع HCl أو من الاحتراق التام." },
+  { u:"u1", q:"أقل درجة حرارة يجب أن تصل إليها المادة لتبدأ في الاشتعال وتستمر تلقائيًا تُسمى:", o:["درجة الغليان","درجة الاشتعال","قابلية الاشتعال","مثلث الاحتراق"], a:1, e:"درجة الاشتعال تحدد بداية الاشتعال التلقائي المستمر." },
+  { u:"u1", q:"لون اللهب في حالة الاحتراق التام للوقود يكون:", o:["أصفر","أزرق","أحمر","أخضر"], a:1, e:"الاحتراق التام يتم في وفرة من الأكسجين ويعطي لهبًا أزرق." },
+  { u:"u1", q:"يتحول لون ورقة كلوريد الكوبلت اللامائية عند وجود بخار الماء من الأزرق الباهت إلى:", o:["الأخضر","الأصفر","الوردي","الأسود"], a:2, e:"تُستخدم ورقة كلوريد الكوبلت اللامائية للكشف عن بخار الماء." },
+  { u:"u1", q:"المركب العضوي القلوي المسؤول عن الإدمان في أوراق التبغ هو:", o:["القطران","النيكوتين","البولونيوم","السناج"], a:1, e:"النيكوتين يحفز إفراز مواد تسبب شعورًا زائفًا بالراحة يزول سريعًا مما يدفع للإدمان." },
+  { u:"u1", q:"الغاز السام الذي يرتبط بالهيموجلوبين أسرع من الأكسجين فيقلل الأكسجين بالدم هو:", o:["CO₂","CO (أول أكسيد الكربون)","SO₂","O₂"], a:1, e:"ينتج أول أكسيد الكربون عن الاحتراق غير التام والتدخين." },
+  { u:"u1", q:"أهمية المحول الحفزي (علبة البيئة) في السيارات هي:", o:["زيادة سرعة السيارة","تحويل الغازات السامة لمواد آمنة","تبريد المحرك","زيادة استهلاك الوقود"], a:1, e:"يقلل التلوث بتحويل CO وأكاسيد النيتروجين إلى مواد آمنة مثل CO₂ والنيتروجين." },
+
+  // ===== UNIT 2 (15) =====
+  { u:"u2", q:"كمية الشحنة الكهربية التي تمر خلال مقطع الموصل في الثانية الواحدة هي:", o:["فرق الجهد","شدة التيار الكهربي","المقاومة","القدرة"], a:1, e:"I = Q / t وتُقاس بالأمبير (A)." },
+  { u:"u2", q:"الجهاز المستخدم لقياس شدة التيار الكهربي ويوصل على التوالي هو:", o:["الفولتميتر","الأميتر","الأوميتر","الدينامو"], a:1, e:"الأميتر يوصل على التوالي، والفولتميتر على التوازي." },
+  { u:"u2", q:"إذا زادت كمية الكهربية للضعف ونقص زمن السريان للنصف فإن شدة التيار:", o:["تقل للنصف","تظل ثابتة","تزداد للضعف","تزداد لأربع أمثالها"], a:3, e:"I = (2Q) / (t/2) = 4(Q/t)." },
+  { u:"u2", q:"وحدة قياس فرق الجهد الكهربي هي:", o:["الأمبير","الكولوم","الفولت","الأوم"], a:2, e:"الفولت = جول / كولوم." },
+  { u:"u2", q:"القوة الدافعة الكهربية الكلية لثلاثة أعمدة متصلة على التوالي قوة كل منها 1.5V تساوي:", o:["1.5 V","3 V","4.5 V","0.5 V"], a:2, e:"في التوالي نجمع: 1.5 × 3 = 4.5 V." },
+  { u:"u2", q:"عند توصيل أعمدة متماثلة على التوازي فإن القوة الدافعة الكهربية للبطارية تساوي:", o:["مجموع الأعمدة","قوة عمود واحد فقط","نصف عمود","ضعف عمود"], a:1, e:"في التوازي نحصل على جهد يساوي عمودًا واحدًا فقط." },
+  { u:"u2", q:"العلاقة بين مقاومة السلك وطوله (عند ثبوت الباقي) علاقة:", o:["عكسية","طردية","ثابتة","منعدمة"], a:1, e:"كلما زاد طول السلك زادت مقاومته فقلت شدة التيار." },
+  { u:"u2", q:"المقاومة المكافئة لثلاث مقاومات متماثلة قيمة كل منها 6Ω متصلة على التوازي تساوي:", o:["18 Ω","6 Ω","2 Ω","3 Ω"], a:2, e:"R' = R / N = 6 / 3 = 2 Ω." },
+  { u:"u2", q:"المقاومة المكافئة لثلاث مقاومات متماثلة قيمة كل منها 6Ω متصلة على التوالي تساوي:", o:["2 Ω","6 Ω","12 Ω","18 Ω"], a:3, e:"R' = N × R = 3 × 6 = 18 Ω." },
+  { u:"u2", q:"توصل الأجهزة الكهربية في المنزل على:", o:["التوالي","التوازي","مختلط دائمًا","لا فرق"], a:1, e:"لتشغيل كل جهاز بمفرده وحتى لا تنطفئ الباقية عند تلف أحدها." },
+  { u:"u2", q:"قيمة 1 كيلو وات . ساعة (1 kWh) بالجول تساوي:", o:["3.6 × 10³ J","3.6 × 10⁶ J","1000 J","60 J"], a:1, e:"1 kWh = 1000 × 60 × 60 = 3.6 × 10⁶ J." },
+  { u:"u2", q:"وحدة قياس القدرة الكهربية هي:", o:["الجول","الوات","الأوم","الثانية"], a:1, e:"P = E / t والوات = جول / ثانية." },
+  { u:"u2", q:"العالم الذي اكتشف التأثير المغناطيسي للتيار الكهربي هو:", o:["أوم","مندل","هانز أورستد","نيوتن"], a:2, e:"لاحظ أورستد انحراف إبرة البوصلة عند مرور تيار كهربي في السلك." },
+  { u:"u2", q:"يُصنع قلب المغناطيس الكهربي من:", o:["النحاس","الحديد المطاوع","الزجاج","الألومنيوم"], a:1, e:"لسهولة فقد واكتساب المغنطة عند فتح وغلق الدائرة." },
+  { u:"u2", q:"الجهاز الذي يحوّل الطاقة الحركية إلى طاقة كهربية هو:", o:["المحرك الكهربي","المولد الكهربي (الدينامو)","الأميتر","الجرس الكهربي"], a:1, e:"المولد الكهربي (الدينامو) يحول الطاقة الحركية إلى كهربية." },
+
+  // ===== UNIT 3 (15) =====
+  { u:"u3", q:"العلم الذي يدرس كيفية انتقال الصفات الوراثية من الآباء إلى الأبناء هو:", o:["التشريح المقارن","علم الوراثة","الجيولوجيا","البيئة"], a:1, e:"علم الوراثة يفسر أوجه التشابه والاختلاف بين الآباء والأبناء." },
+  { u:"u3", q:"تركيب خيطي داخل نواة الخلية يتكون من DNA ملتف حول بروتينات هو:", o:["الجين","الكروموسوم","الأليل","المشيج"], a:1, e:"الكروموسومات تحمل الجينات داخل نواة الخلية." },
+  { u:"u3", q:"الفرد الذي يحمل أليلين مختلفين للصفة الوراثية (مثل Bb) يُسمى فردًا:", o:["نقيًا","هجينًا","متنحيًا","حاملًا دائمًا"], a:1, e:"النقي متماثل الأليلات (BB أو bb)، والهجين مختلف (Bb)." },
+  { u:"u3", q:"الصفة الوراثية الظاهرة على الفرد والتي يمكن ملاحظتها تُسمى:", o:["الطراز الجيني","الطراز المظهري","الجاميت","الكروموسوم"], a:1, e:"الطراز المظهري هو الشكل الظاهر مثل لون العينين." },
+  { u:"u3", q:"تنتج الأمشاج (الجاميتات) عن طريق الانقسام:", o:["الميتوزي","الميوزي","الثنائي","اللاجنسي"], a:1, e:"يحمل كل مشيج نصف المادة الوراثية ونسخة واحدة من كل جين." },
+  { u:"u3", q:"نسبة الصفة السائدة إلى المتنحية في الجيل الثاني من القانون الأول لمندل هي:", o:["1 : 1","2 : 1","3 : 1","4 : 0"], a:2, e:"تظهر 100% سائدة في الجيل الأول و(3 سائدة : 1 متنحية) في الجيل الثاني." },
+  { u:"u3", q:"عند تزاوج بازلاء مستديرة صفراء نقية (RRYY) مع مجعدة خضراء نقية (rryy) تكون نسبة الجيل الأول:", o:["50% RrYy","100% RrYy","75% RrYy","25% rryy"], a:1, e:"كل أفراد الجيل الأول مستديرة صفراء هجينة (RrYy)." },
+  { u:"u3", q:"الأداة العلمية المستخدمة للتنبؤ بالطرز الجينية والمظهرية للأبناء هي:", o:["مربع بانيت","الميزان","المنشور","البوصلة"], a:0, e:"مربع بانيت يوضح كل الاحتمالات الممكنة للتزاوج." },
+  { u:"u3", q:"المرض الوراثي الناتج عن عدم قدرة الجسم على تكسير سكر الجالاكتوز هو:", o:["الثلاسيميا","الجالاكتوزيميا","النفاخ الرئوي","الأنفلونزا"], a:1, e:"أعراض الجالاكتوزيميا: القيء، اصفرار الجلد والعينين، ضعف النمو." },
+  { u:"u3", q:"شخص يحمل أليلاً متنحيًا مسببًا للمرض بجانب أليل سليم (Rr) يُسمى:", o:["مريضًا دائمًا","حاملًا للمرض","نقيًا متنحيًا","طرازًا مظهريًا"], a:1, e:"لا تظهر عليه الأعراض غالبًا لكنه قد ينقل الأليل لأبنائه." },
+  { u:"u3", q:"صفة العيون الزرقاء (المتنحية) تكون دائمًا:", o:["هجينة","نقية (bb)","سائدة","متغيرة"], a:1, e:"الصفة المتنحية لا تظهر إلا باجتماع أليلين متنحيين متماثلين." },
+  { u:"u3", q:"نمط نمو يتضاعف فيه عدد أفراد الجماعة بسرعة في الظروف المثالية (2←4←8←16) هو:", o:["المقاومة البيئية","النمو الأسي","السعة التحملية","التكيف"], a:1, e:"يحدث النمو الأسي مع وفرة الغذاء والماء والمساحة وقلة المنافسين." },
+  { u:"u3", q:"أقصى عدد من الأفراد تستطيع البيئة دعمه باستمرار دون تدهور مواردها هو:", o:["النمو الأسي","السعة التحملية","الطفرة","الانعزال"], a:1, e:"يتوقف النمو عند حد السعة التحملية بسبب المقاومة البيئية." },
+  { u:"u3", q:"كائنات ناتجة عن تعايش فطر وطحلب وتُستخدم مؤشرًا حيويًا لجودة الهواء هي:", o:["الأشنات","الأمونيتات","الديناصورات","الحزازيات"], a:0, e:"وجود الأشنات أو اختفاؤها يدل على مستوى تلوث الهواء." },
+  { u:"u3", q:"الانتخاب الذي يتم فيه اختيار الإنسان للصفات المرغوبة في الكائنات وتزاوجها هو:", o:["الطبيعي","الصناعي","الجغرافي","العشوائي"], a:1, e:"الانتخاب الصناعي أسرع من الطبيعي ويقوده الإنسان." },
+
+  // ===== UNIT 4 (15) =====
+  { u:"u4", q:"من أوساط الحفظ التي تحفظ الكائن الحي كحفرية جسم كامل دون تحلل:", o:["الرمال الجافة","الجليد الدائم والكهرمان","الهواء الرطب","الأمطار"], a:1, e:"لغياب الأكسجين والبكتيريا المحللة في الجليد الدائم والكهرمان." },
+  { u:"u4", q:"حفريات تدل على نشاط الكائن وسلوكه مثل الأقدام والجحور هي حفريات:", o:["جسم الكائن","الأثر","الطابع","المتحجرة"], a:1, e:"حفريات الأثر ليست أجزاء من الجسم بل آثار سلوكه." },
+  { u:"u4", q:"مثال مشهور لحفرية القالب يوضح التجويف الداخلي بعد امتلائه بالرواسب هو:", o:["الماموث","الأمونيتات","الغابة المتحجرة","الأركيوبتركس"], a:1, e:"الأمونيتات من أشهر أمثلة حفريات القالب والحفريات المرشدة." },
+  { u:"u4", q:"سبب تحجر الأخشاب في الغابة المتحجرة شرق المعادي هو إحلال:", o:["الذهب","السيليكا","النحاس","النيتروجين"], a:1, e:"حلت السيليكا تدريجيًا محل المادة العضوية للأشجار." },
+  { u:"u4", q:"حفرية انتقالية تجمع بين صفات الزواحف والطيور هي:", o:["الماموث","الأركيوبتركس","التيروصور","ثلاثيات الفصوص"], a:1, e:"الأركيوبتركس يمتلك أسنانًا وذيلًا عظميًا (زواحف) وريشًا وأجنحة (طيور)." },
+  { u:"u4", q:"التشابه بين ذراع الإنسان وجناح الخفاش وزعنفة الحوت يُعد تراكيب:", o:["متناظرة","متماثلة","منقرضة","مرشدة"], a:1, e:"متشابهة في البناء الأساسي وتدعم وجود سلف مشترك." },
+  { u:"u4", q:"جناح الخفاش وجناح الفراشة تراكيب متناظرة لأنها:", o:["متشابهة في البناء وتختلف في الوظيفة","متشابهة في الوظيفة وتختلف في البناء","من نفس النوع","متماثلة العظام"], a:1, e:"تشابه الوظيفة لا يعني بالضرورة سلفًا مشتركًا قريبًا." },
+  { u:"u4", q:"وجود حفريات هياكل حيتان بدائية في وادي الحيتان بالفيوم يدل على أنه كان قديمًا:", o:["غابة رطبة","قاع بحر قديم","بركانًا نشطًا","صحراء جليدية"], a:1, e:"كانت المنطقة مغطاة بمياه بحر قديم منذ ملايين السنين." },
+  { u:"u4", q:"أكبر وحدة زمنية جيولوجية وتنقسم إلى عدة حقب هي:", o:["الحقبة","الدهر","العصر","السنة"], a:1, e:"دهر الحياة الظاهرة ينقسم إلى: القديمة والمتوسطة والحديثة." },
+  { u:"u4", q:"وجود حفريات بحرية في قمم جبال الهيمالايا يرجع إلى:", o:["ذوبان الجليد","تصادم الصفائح التكتونية","الاحتباس الحراري","الانتخاب الصناعي"], a:1, e:"كانت قاع بحر ثم ارتفعت بتصادم الصفائح التكتونية مكونة الجبال." },
+  { u:"u4", q:"وجود غطاء من صخر البازلت فوق الحجر الجيري في أبو رواش يدل على بيئة بحرية تلاها:", o:["جليد دائم","نشاط بركاني","غابة متحجرة","طفرة جينية"], a:1, e:"البازلت صخر ناري يدل على نشاط بركاني بعد تراجع البحر." },
+  { u:"u4", q:"يعتمد تحديد العمر النسبي للصخور على قانون:", o:["أوم","التعاقب الطبقي","انعزال العوامل","القدرة"], a:1, e:"في التتابع غير المشوه تكون الطبقات السفلى أقدم والعليا أحدث." },
+  { u:"u4", q:"من شروط الحفرية المرشدة أنها عاشت فترة زمنية:", o:["طويلة ونطاقًا ضيقًا","قصيرة ونطاقًا جغرافيًا واسعًا ثم انقرضت","متوسطة ولم تنقرض","في مكان واحد فقط"], a:1, e:"مثل ثلاثيات الفصوص والأمونيتات." },
+  { u:"u4", q:"مرّت 3 فترات عمر نصف على عينة مشعة كتلتها 80 g، الكتلة المتبقية هي:", o:["40 g","20 g","10 g","5 g"], a:2, e:"80 → 40 → 20 → 10 g بعد 3 أعمار عمر نصف." },
+  { u:"u4", q:"تُستخدم بلورة الزركون كساعة جيولوجية لتقدير عمر الأرض (~4.6 مليار سنة) لاحتوائها على:", o:["الكالسيوم","اليورانيوم الذي يتحلل لرصاص","النحاس","الصوديوم"], a:1, e:"تتميز بصلابتها الشديدة والاحتفاظ بسجل التحلل الإشعاعي دون فقد." }
+];
+
+// State
+let mode = "exam";
+let activeKey = "";
+let activeTitle = "";
+let questions = [];
+let answers = {};
+let curIdx = 0;
+let timerSec = 0;
+let timerHandle = null;
+
+// Load saved student name
+const nameInput = document.getElementById("studentName");
+try { nameInput.value = localStorage.getItem("zatoona_3p_name") || ""; } catch(e) {}
+nameInput.addEventListener("input", () => {
+  try { localStorage.setItem("zatoona_3p_name", nameInput.value.trim()); } catch(e) {}
+});
+
+function setMode(m) {
+  mode = m;
+  document.getElementById("modeExam").classList.toggle("active", m === "exam");
+  document.getElementById("modeStudy").classList.toggle("active", m === "study");
+}
+
+function shuffle(arr, seed) {
+  const a = arr.slice();
+  let s = seed || Math.floor(Math.random() * 100000);
+  const rand = () => { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; };
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function buildQuestions(key) {
+  if (key.startsWith("u")) {
+    return shuffle(BANK.filter(x => x.u === key));
+  }
+  // 5 balanced comprehensive models (5 questions from each unit = 20 total)
+  const seedMap = { m1: 101, m2: 202, m3: 303, m4: 404, m5: 505 };
+  const baseSeed = seedMap[key] || 777;
+  const pick = (u, offset) => {
+    const pool = shuffle(BANK.filter(x => x.u === u), baseSeed + offset);
+    return pool.slice(0, 5);
+  };
+  return shuffle([
+    ...pick("u1", 11),
+    ...pick("u2", 22),
+    ...pick("u3", 33),
+    ...pick("u4", 44)
+  ], baseSeed + 99);
+}
+
+function examTitleFor(key) {
+  if (UNIT_NAMES[key]) return "اختبار " + UNIT_NAMES[key];
+  const n = key.replace("m", "");
+  return `النموذج الشامل رقم ${n} على منهج العلوم (3ع ت1)`;
+}
+
+function startQuiz(key) {
+  activeKey = key;
+  activeTitle = examTitleFor(key);
+  questions = buildQuestions(key);
+  answers = {};
+  curIdx = 0;
+  timerSec = 0;
+  if (timerHandle) clearInterval(timerHandle);
+  timerHandle = setInterval(() => {
+    timerSec++;
+    const mm = String(Math.floor(timerSec / 60)).padStart(2, "0");
+    const ss = String(timerSec % 60).padStart(2, "0");
+    document.getElementById("hudTimer").textContent = `${mm}:${ss}`;
+  }, 1000);
+  document.getElementById("hudTimer").textContent = "00:00";
+
+  document.getElementById("view-home").classList.add("hidden");
+  document.getElementById("view-result").classList.add("hidden");
+  document.getElementById("view-quiz").classList.remove("hidden");
+  renderQuestion();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function goHome() {
+  if (timerHandle) clearInterval(timerHandle);
+  document.getElementById("view-quiz").classList.add("hidden");
+  document.getElementById("view-result").classList.add("hidden");
+  document.getElementById("view-home").classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderQuestion() {
+  const q = questions[curIdx];
+  const total = questions.length;
+  document.getElementById("hudTitle").textContent = activeTitle;
+  document.getElementById("hudProgress").textContent = `سؤال ${curIdx + 1} من ${total}`;
+  document.getElementById("progressFill").style.width = `${((curIdx + 1) / total) * 100}%`;
+  document.getElementById("qUnitTag").textContent = UNIT_NAMES[q.u];
+  document.getElementById("qText").textContent = `${curIdx + 1}) ${q.q}`;
+
+  const optsEl = document.getElementById("qOpts");
+  optsEl.innerHTML = "";
+  const chosen = answers[curIdx];
+
+  q.o.forEach((optText, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "opt-btn";
+    b.textContent = `${["أ", "ب", "ج", "د"][i]}) ${optText}`;
+    if (mode === "study" && chosen !== undefined) {
+      b.disabled = true;
+      if (i === q.a) b.classList.add("correct");
+      else if (i === chosen) b.classList.add("wrong");
+    } else if (chosen === i) {
+      b.classList.add("selected");
+    }
+    b.onclick = () => selectOption(i);
+    optsEl.appendChild(b);
+  });
+
+  const expEl = document.getElementById("qExplain");
+  if (mode === "study" && chosen !== undefined) {
+    expEl.classList.remove("hidden");
+    const prefix = chosen === q.a ? "✅ إجابة صحيحة! " : `❌ الإجابة الصحيحة هي: (${["أ","ب","ج","د"][q.a]}) ${q.o[q.a]}. `;
+    expEl.innerHTML = `<b>${prefix}</b>${q.e}`;
+  } else {
+    expEl.classList.add("hidden");
+  }
+
+  document.getElementById("btnPrev").disabled = curIdx === 0;
+  document.getElementById("btnNext").disabled = curIdx === total - 1;
+}
+
+function selectOption(i) {
+  answers[curIdx] = i;
+  renderQuestion();
+}
+
+function moveQ(delta) {
+  const n = curIdx + delta;
+  if (n >= 0 && n < questions.length) {
+    curIdx = n;
+    renderQuestion();
+  }
+}
+
+function finishQuiz() {
+  if (timerHandle) clearInterval(timerHandle);
+  const total = questions.length;
+  let score = 0;
+  const unitStats = {};
+  questions.forEach((q, idx) => {
+    if (!unitStats[q.u]) unitStats[q.u] = { ok: 0, total: 0 };
+    unitStats[q.u].total++;
+    if (answers[idx] === q.a) {
+      score++;
+      unitStats[q.u].ok++;
+    }
+  });
+  const pct = Math.round((score / total) * 100);
+  const grade = pct >= 90 ? "ممتاز 🌟" : pct >= 80 ? "جيد جدًا 👏" : pct >= 65 ? "جيد 👍" : "يحتاج مراجعة 📖";
+  const student = nameInput.value.trim() || "طالب الصف الثالث الإعدادي";
+  const mm = String(Math.floor(timerSec / 60)).padStart(2, "0");
+  const ss = String(timerSec % 60).padStart(2, "0");
+
+  document.getElementById("resExamName").textContent = activeTitle;
+  document.getElementById("resStudent").textContent = `الطالب/ـة: ${student}`;
+  document.getElementById("resScore").textContent = `${score} / ${total} (${pct}%)`;
+  document.getElementById("resGrade").textContent = `التقدير: ${grade}`;
+  document.getElementById("resTime").textContent = `الوقت المستغرق: ${mm}:${ss}`;
+
+  // Unit breakdown bars
+  const barsEl = document.getElementById("unitBars");
+  barsEl.innerHTML = "";
+  Object.keys(unitStats).forEach(u => {
+    const st = unitStats[u];
+    const upct = Math.round((st.ok / st.total) * 100);
+    barsEl.innerHTML += `
+      <div class="ubar-row">
+        <div class="ulbl">${UNIT_NAMES[u].split(":")[0]}</div>
+        <div class="ubar-track"><div class="ubar-fill" style="width:${upct}%"></div></div>
+        <div style="text-align:left;color:var(--egg-900);">${st.ok}/${st.total}</div>
+      </div>`;
+  });
+
+  // Review list
+  const revEl = document.getElementById("reviewList");
+  revEl.innerHTML = "";
+  questions.forEach((q, idx) => {
+    const chosen = answers[idx];
+    const isOk = chosen === q.a;
+    const chosenText = chosen !== undefined ? q.o[chosen] : "لم تتم الإجابة";
+    revEl.innerHTML += `
+      <div class="review-item ${isOk ? "ok" : "bad"}">
+        <div style="font-weight:900;color:var(--egg-950);margin-bottom:4px;">${idx + 1}) ${q.q}</div>
+        <div style="font-size:0.88rem;font-weight:700;">
+          ${isOk ? "✅" : "❌"} إجابتك: <b>${chosenText}</b>
+          ${isOk ? "" : ` &nbsp;|&nbsp; الصواب: <b style="color:var(--ok);">${q.o[q.a]}</b>`}
+        </div>
+        <div style="font-size:0.84rem;color:var(--muted);margin-top:3px;font-weight:700;">التفسير: ${q.e}</div>
+      </div>`;
+  });
+
+  // Pre-filled WhatsApp message to Mr. Adham
+  const waMsg = `السلام عليكم مستر أدهم محمد البولاقي\nنتيجة: ${activeTitle}\nالاسم: ${student}\nالدرجة: ${score} / ${total} (${pct}%)\nالتقدير: ${grade}\nالوقت: ${mm}:${ss}`;
+  document.getElementById("btnSendWA").href = `https://wa.me/${PHONE_INTL}?text=${encodeURIComponent(waMsg)}`;
+
+  document.getElementById("view-quiz").classList.add("hidden");
+  document.getElementById("view-result").classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+</script>
+</body>
+</html>
